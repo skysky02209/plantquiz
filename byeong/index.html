@@ -25,7 +25,7 @@ button,input{font:inherit;color:inherit}
 .ttl h1{margin:0;font-size:20px;font-weight:800}
 .ttl small{color:var(--sub);font-size:13px}
 .tabs{display:flex;gap:4px;margin-top:8px}
-.tabs button{flex:1;border:0;background:none;padding:10px 4px 11px;font-weight:800;color:var(--sub);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tabs button{flex:1;font-size:15px;white-space:nowrap;border:0;background:none;padding:10px 4px 11px;font-weight:800;color:var(--sub);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
 .tabs button.on{color:var(--g);border-bottom-color:var(--g)}
 main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
@@ -37,8 +37,8 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
 .tg.on{background:var(--hi);color:var(--hiink);border-color:transparent}
 </style>
 <header class="top"><div class="top-in">
-  <div class="ttl"><h1>작물병충해관리기초</h1><small>8·11~15강 정리·퀴즈·계산</small></div>
-  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button><button data-tab="calc">🧮 계산</button></div>
+  <div class="ttl"><h1>작물병충해관리기초</h1><small>8·11~15강 기말 대비</small></div>
+  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button><button data-tab="calc">🧮 계산</button><button data-tab="pest">🐛 벌레</button></div>
 </div></header>
 
 <style>
@@ -93,8 +93,56 @@ mark{background:var(--hi);color:var(--hiink);border-radius:3px}
 .link{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:13.5px;display:block;margin:16px auto 0;min-height:44px}
 </style>
 <main id="quiz" hidden></main>
-<style>#calc{max-width:none;padding:0}#calc iframe{display:block;width:100%;height:calc(100dvh - 104px);border:0}</style>
-<main id="calc" hidden></main>
+<style>
+#calc,#pest{max-width:none;padding:0}
+.frame{display:block;width:100%;height:calc(100dvh - 104px);border:0}
+#calc .seg{max-width:760px;margin:0 auto;padding:12px 16px 0;display:flex;gap:6px}
+#calc .seg button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px;font-weight:800;cursor:pointer;color:var(--sub);min-height:44px}
+#calc .seg button.on{border-color:var(--g);background:var(--gl);color:var(--g)}
+#calc .frame{height:calc(100dvh - 170px)}
+.cg{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+.cg-hero{background:linear-gradient(135deg,#2e7d32,#4a9f50);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.cg-hero b{display:block;font-size:19px}.cg-hero span{font-size:14px;opacity:.95}.cg-hero u{text-decoration:none;background:rgba(255,255,255,.2);border-radius:4px;padding:0 3px}
+.cg-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.cg-t{font-weight:800;font-size:16px}.cg-t em{font-style:normal;font-size:12.5px;background:var(--g);color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px}
+.cg-f{background:var(--hi);color:var(--hiink);border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:800;font-size:16px;line-height:1.7}
+.cg-n{margin:0 0 6px;font-size:14px;color:var(--red)}
+.cg-ex{margin:6px 0 0;padding-left:20px;font-size:14.5px}.cg-ex li{margin:8px 0}
+.cg-u{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}.cg-u td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}.cg-u td:first-child{font-weight:800;white-space:nowrap;color:var(--g);width:30%}
+</style>
+<main id="calc" hidden><div class="seg"><button data-c="guide" class="on">📐 공식 정리</button><button data-c="prac">♾️ 무한 연습</button></div><div id="cgBox"><div class="cg">
+<div class="cg-hero"><b>계산은 3가지 공식이면 끝</b><span>문제에 <u>"○배"</u>가 있나, <u>"○%로 만들"</u>이 있나, <u>"성분 ○g"</u>이 있나만 보세요</span></div>
+
+<div class="cg-card"><div class="cg-t"><em>유형 1</em> "○배액으로 ○L 살포" → 약량</div>
+<div class="cg-f">약량 = 살포액량 ÷ 희석배수</div>
+<p class="cg-n">⚠️ 약의 함량(40%, 20% 등)은 <b>쓰지 않아요</b>. 낚시 숫자입니다.</p>
+<ol class="cg-ex"><li><b>메치온 40% 유제 1,000배액, 10a당 120L</b><br>120L ÷ 1,000 = 0.12L = <b>120ml</b></li>
+<li><b>파프 20% 500배액, 10a당 8말 (1말 20L)</b><br>① 8말 × 20L = 160L ② 160L ÷ 500 = 0.32L = <b>320ml</b></li>
+<li><b>500배, 물 1말(18L)</b><br>18L ÷ 500 = 0.036L = <b>36ml</b></li>
+<li><b>물 20L에 유제 20ml → 몇 배?</b> (거꾸로)<br>20,000ml ÷ 20ml = <b>1,000배</b></li></ol></div>
+
+<div class="cg-card"><div class="cg-t"><em>유형 2</em> "○%를 ○%로 만들 때" → 물(증량제) 양</div>
+<div class="cg-f">① 원래% ÷ 목표% = 배수<br>② 원액 × 배수 = 전체 양<br>③ 전체 − 원액 = 물(증량제)</div>
+<ol class="cg-ex"><li><b>45% EPN 유제 100ml → 0.05%</b><br>① 45 ÷ 0.05 = 900배 ② 100 × 900 = 90,000ml ③ 90,000 − 100 = <b>89,900ml</b></li>
+<li><b>다조멧 85% 분제 1kg → 50% 분제</b><br>① 85 ÷ 50 = 1.7배 ② 1,000g × 1.7 = 1,700g ③ 1,700 − 1,000 = <b>700g</b></li>
+<li><b>50% 약을 0.05%로, 10a당 5말 (1말 18L)</b> ← 유형 2+1 섞임<br>① 50 ÷ 0.05 = 1,000배 ② 5 × 18 = 90L ③ 90L ÷ 1,000 = <b>90ml</b></li></ol></div>
+
+<div class="cg-card"><div class="cg-t"><em>유형 3</em> "성분 ○g 처리" → 제품량</div>
+<div class="cg-f">제품량 = 성분량 ÷ 함량(소수)</div>
+<ol class="cg-ex"><li><b>40% 2,4-D 입제, 1ha당 성분 1,000g</b><br>40% = 0.4 → 1,000 ÷ 0.4 = <b>2,500g</b></li></ol></div>
+
+<div class="cg-card"><div class="cg-t"><em>단위</em> 외워두면 끝</div>
+<table class="cg-u"><tr><td>1%</td><td><b>10,000ppm</b> (0.1% = 1,000ppm)</td></tr>
+<tr><td>%를 소수로</td><td>40% = 0.4 · 5% = 0.05 (g이 아니라 <b>비율</b>)</td></tr>
+<tr><td>kg → g</td><td>× 1,000 (0이 3개 붙음)</td></tr>
+<tr><td>L → ml</td><td>× 1,000 · 물 1ml = 1g</td></tr>
+<tr><td>1kg 속 1ppm</td><td>1mg</td></tr>
+<tr><td>1말</td><td>18L 또는 20L — <b>문제에 적힌 값</b></td></tr>
+<tr><td>면적</td><td>10a = 1,000m² ≈ 300평 · 1ha = 100a = 10,000m²</td></tr></table></div>
+<button class="big" id="cgGo">♾️ 무한 연습하러 가기</button>
+</div>
+</div><div id="cpBox" hidden></div></main>
+<main id="pest" hidden></main>
 
 <script>// 작물병충해관리기초 기말 범위 (8·11·12·13·14·15강) — 강의자료 + 수업 필기 기준
 // ★ = 수업 중 "자격증/시험" 표시가 있었던 내용
@@ -588,8 +636,13 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
 // ---------- tabs ----------
 function tab(t){S.tab=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';$('#calc').hidden=t!=='calc';
-  if(t==='calc'){if(!$('#calc iframe'))$('#calc').innerHTML='<iframe src="calc.html" title="농약 희석 계산 연습"></iframe>';}else t==='note'?note():qhome();window.scrollTo(0,0);}
+  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';$('#calc').hidden=t!=='calc';$('#pest').hidden=t!=='pest';
+  if(t==='calc')calc(S.cm||'guide');else if(t==='pest'){if(!$('#pest iframe'))$('#pest').innerHTML='<iframe class="frame" src="pest/index.html" title="해충 사진 퀴즈"></iframe>';}else t==='note'?note():qhome();window.scrollTo(0,0);}
+function calc(m){S.cm=m;save();document.querySelectorAll('#calc .seg button').forEach(b=>b.classList.toggle('on',b.dataset.c===m));
+  $('#cgBox').hidden=m!=='guide';$('#cpBox').hidden=m!=='prac';
+  if(m==='prac'&&!$('#cpBox iframe'))$('#cpBox').innerHTML='<iframe class="frame" src="calc.html" title="농약 희석 계산 연습"></iframe>';window.scrollTo(0,0);}
+document.querySelectorAll('#calc .seg button').forEach(b=>b.onclick=()=>calc(b.dataset.c));
+$('#cgGo').onclick=()=>calc('prac');
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
 // ---------- 정리본 ----------
@@ -667,7 +720,7 @@ function result(){
   if(w.length)$('#re').onclick=()=>start(shuf(w.map(x=>x.q)),'틀린 문제 다시');
   $('#hm').onclick=()=>{R=null;qhome();};window.scrollTo(0,0);
 }
-tab(['quiz','calc'].includes(S.tab)?S.tab:'note');
+tab(['quiz','calc','pest'].includes(S.tab)?S.tab:'note');
 }
 </script>
 </body>
