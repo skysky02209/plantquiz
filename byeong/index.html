@@ -37,8 +37,8 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
 .tg.on{background:var(--hi);color:var(--hiink);border-color:transparent}
 </style>
 <header class="top"><div class="top-in">
-  <div class="ttl"><h1>작물병충해관리기초</h1><small>8·11~15강 기말 대비</small></div>
-  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button></div>
+  <div class="ttl"><h1>작물병충해관리기초</h1><small>8·11~15강 정리·퀴즈·계산</small></div>
+  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button><button data-tab="calc">🧮 계산</button></div>
 </div></header>
 
 <style>
@@ -93,6 +93,8 @@ mark{background:var(--hi);color:var(--hiink);border-radius:3px}
 .link{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:13.5px;display:block;margin:16px auto 0;min-height:44px}
 </style>
 <main id="quiz" hidden></main>
+<style>#calc{max-width:none;padding:0}#calc iframe{display:block;width:100%;height:calc(100dvh - 104px);border:0}</style>
+<main id="calc" hidden></main>
 
 <script>// 작물병충해관리기초 기말 범위 (8·11·12·13·14·15강) — 강의자료 + 수업 필기 기준
 // ★ = 수업 중 "자격증/시험" 표시가 있었던 내용
@@ -586,7 +588,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
 // ---------- tabs ----------
 function tab(t){S.tab=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';t==='note'?note():qhome();window.scrollTo(0,0);}
+  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';$('#calc').hidden=t!=='calc';
+  if(t==='calc'){if(!$('#calc iframe'))$('#calc').innerHTML='<iframe src="calc.html" title="농약 희석 계산 연습"></iframe>';}else t==='note'?note():qhome();window.scrollTo(0,0);}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
 // ---------- 정리본 ----------
@@ -664,7 +667,7 @@ function result(){
   if(w.length)$('#re').onclick=()=>start(shuf(w.map(x=>x.q)),'틀린 문제 다시');
   $('#hm').onclick=()=>{R=null;qhome();};window.scrollTo(0,0);
 }
-tab(S.tab==='quiz'?'quiz':'note');
+tab(['quiz','calc'].includes(S.tab)?S.tab:'note');
 }
 </script>
 </body>
